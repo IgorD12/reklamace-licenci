@@ -2,7 +2,7 @@
 
 **Projekt:** Aplikace pro vyřizování reklamací a vrácení softwarových licencí  
 **Autoři:** Artem Antonenko, Ihor Dzhenzherov  
-**Rozsah:** Návrh pro ruční ověření; tento dokument sám o sobě nedokládá provedení testů.
+**Rozsah:** Návrh ručních scénářů. Dne 17. 12. 2026 proběhla smoke kontrola otevření aplikace: po opravě vykreslení ikonek se zobrazil přehled a demo tabulka. Kompletní scénáře níže nebyly provedeny.
 
 ## Pokrytí procesu TO-BE
 
@@ -28,7 +28,7 @@ Prototyp pokrývá příjem a validaci reklamace, založení případu s priorit
 
 ## AI a přezkum
 
-**Nástroj:** OpenAI Codex. **Hlavní zadání:** implementovat specifikovaný český React prototyp workflow reklamací s lokálním úložištěm, deterministickými pravidly, demo daty, dokumentací a GitHub Pages. AI připravila UI, datové funkce, styly, README, tento protokol a deploy workflow. Při kontrole byl opraven konflikt funkcí pro potvrzení operace a reset. Náhodné rozhodování ani AI rozhodování bylo odmítnuto; náhodná hodnota se používá jen jako simulovaná reference. Základní `node --check` prošel pro `src/services.js` a `vite.config.js`; JSX tímto nástrojem zkontrolovat nelze. Production build Vite 8.4.4 byl úspěšně proveden přímým spuštěním po instalaci pnpm 11.25.0 s `--node-linker=hoisted`. Scénářové testy nebyly provedeny.
+**Nástroj:** OpenAI Codex. **Hlavní zadání:** implementovat specifikovaný český React prototyp workflow reklamací s lokálním úložištěm, deterministickými pravidly, demo daty, dokumentací a GitHub Pages. AI připravila UI, datové funkce, styly, README, tento protokol a deploy workflow. Při kontrole byl opraven konflikt funkcí pro potvrzení operace a reset. Náhodné rozhodování ani AI rozhodování bylo odmítnuto; náhodná hodnota se používá jen jako simulovaná reference. Základní `node --check` prošel pro `src/services.js` a `vite.config.js`; JSX tímto nástrojem zkontrolovat nelze. Production build Vite 8.4.4 byl úspěšně proveden přímým spuštěním po instalaci pnpm 11.25.0 s `--node-linker=hoisted`. Při ručním spuštění byl nalezen a opraven runtime pád způsobený přímým voláním Lucide komponent jako funkcí. Po opravě smoke kontrola v prohlížeči ověřila text nadpisu, osm statistik a čtyři demo záznamy. Scénáře úplného vyřízení a výjimek níže zůstávají k provedení.
 
 ## Rozdíly vůči TO-BE a závěr
 
